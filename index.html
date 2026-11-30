@@ -1345,10 +1345,14 @@
         if (!configRaw) {
           throw new Error("Konfigurasi cloud tidak tersedia (mode lokal).");
         }
-        const firebaseConfig = typeof configRaw === "string" ? JSON.parse(configRaw) : configRaw;
-        if (typeof __app_id !== "undefined" && __app_id) {
-          appId = __app_id;
-        }
+        const firebaseConfig = {
+  apiKey: "AIzaSyDwmgzqGcyWiwhIdNWEHsS_it6mbduTcbA",
+  authDomain: "cbt-yps-singkole.firebaseapp.com",
+  projectId: "cbt-yps-singkole",
+  storageBucket: "cbt-yps-singkole.firebasestorage.app",
+  messagingSenderId: "860450148689",
+  appId: "1:860450148689:web:9852bd0da44195a194c370"
+};
 
         const app = initializeApp(firebaseConfig);
         auth = getAuth(app);
