@@ -1336,23 +1336,37 @@
       }
     }
 
+    // =========================================================
+    // KONFIGURASI FIREBASE UNTUK DEPLOY GITHUB PAGES
+    // Salin nilai dari Firebase Console (Project Settings -> Your apps) ke sini
+    // =========================================================
+    const MANUAL_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyDwmgzqGcyWiwhIdNWEHsS_it6mbduTcbA",
+      authDomain: "cbt-yps-singkole.firebaseapp.com",
+      projectId: "cbt-yps-singkole",
+      storageBucket: "cbt-yps-singkole.firebasestorage.app",
+      messagingSenderId: "860450148689",
+      appId: "1:860450148689:web:9852bd0da44195a194c370"
+    };
+
     async function initFirebase() {
       const dot = document.getElementById("cloud-dot");
       const text = document.getElementById("cloud-text");
 
       try {
-        const configRaw = typeof __firebase_config !== "undefined" ? __firebase_config : null;
-        if (!configRaw) {
-          throw new Error("Konfigurasi cloud tidak tersedia (mode lokal).");
+        let firebaseConfig = null;
+        if (typeof __firebase_config !== "undefined" && __firebase_config) {
+          firebaseConfig = typeof __firebase_config === "string" ? JSON.parse(__firebase_config) : __firebase_config;
+        } else if (MANUAL_FIREBASE_CONFIG.apiKey && MANUAL_FIREBASE_CONFIG.projectId) {
+          firebaseConfig = MANUAL_FIREBASE_CONFIG;
         }
-        const firebaseConfig = {
-  apiKey: "AIzaSyDwmgzqGcyWiwhIdNWEHsS_it6mbduTcbA",
-  authDomain: "cbt-yps-singkole.firebaseapp.com",
-  projectId: "cbt-yps-singkole",
-  storageBucket: "cbt-yps-singkole.firebasestorage.app",
-  messagingSenderId: "860450148689",
-  appId: "1:860450148689:web:9852bd0da44195a194c370"
-};
+
+        if (!firebaseConfig) {
+          throw new Error("Konfigurasi cloud belum diisi (mode lokal).");
+        }
+        if (typeof __app_id !== "undefined" && __app_id) {
+          appId = __app_id;
+        }
 
         const app = initializeApp(firebaseConfig);
         auth = getAuth(app);
